@@ -9,11 +9,11 @@
     android:padding="20dp"
     android:paddingTop="40dp">
 
-    <!-- Foto / ícone de perfil redondo -->
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/imgPerfilMenu"
         android:layout_width="80dp"
         android:layout_height="80dp"
+        android:layout_marginTop="30dp"
         android:contentDescription="Foto de perfil"
         android:scaleType="centerCrop"
         android:src="@drawable/icone_principal"
@@ -21,11 +21,12 @@
         app:strokeColor="#D4AF37"
         app:strokeWidth="2dp" />
 
-    <!-- Nome abaixo da foto (opcional) -->
     <TextView
+        android:id="@+id/textNomeNav"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
+        android:gravity="center"
         android:text="Anjos da Saúde"
         android:textSize="16sp"
         android:textStyle="bold" />
