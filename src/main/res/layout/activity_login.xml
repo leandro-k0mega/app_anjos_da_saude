@@ -87,6 +87,22 @@
             android:inputType="textPassword" />
     </com.google.android.material.textfield.TextInputLayout>
 
+    <TextView
+        android:id="@+id/txtEsqueciSenha"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginTop="8dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:padding="8dp"
+        android:text="Esqueci minha senha"
+        android:textColor="@color/dourado"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tilSenha" />
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnEntrar"
         android:layout_width="300dp"
@@ -98,7 +114,7 @@
         app:cornerRadius="12dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tilSenha"
+        app:layout_constraintTop_toBottomOf="@id/txtEsqueciSenha"
         app:strokeColor="@color/azul_escuro3"
         app:strokeWidth="1.5dp"/>
 

@@ -103,7 +103,7 @@
                     android:id="@+id/txtStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_status"
+                    android:background="@android:color/transparent"
                     android:paddingStart="12dp"
                     android:paddingTop="4dp"
                     android:paddingEnd="12dp"
@@ -131,15 +131,6 @@
                     android:textColor="@color/azul_escuro3"
                     android:textSize="15sp" />
 
-                <TextView
-                    android:id="@+id/txtHC"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="TextView"
-                    android:textColor="@color/azul_escuro3"
-                    android:textSize="15sp" />
-
             </LinearLayout>
 
             <LinearLayout
@@ -154,15 +145,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
                     android:text="Especialidade: "
-                    android:textColor="@color/azul_escuro3"
-                    android:textSize="15sp" />
-
-                <TextView
-                    android:id="@+id/txtEsp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:text="TextView"
                     android:textColor="@color/azul_escuro3"
                     android:textSize="15sp" />
 
@@ -183,15 +165,6 @@
                     android:textColor="@color/azul_escuro3"
                     android:textSize="15sp" />
 
-                <TextView
-                    android:id="@+id/txtProf"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="TextView"
-                    android:textColor="@color/azul_escuro3"
-                    android:textSize="15sp" />
-
             </LinearLayout>
 
             <LinearLayout
@@ -206,15 +179,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:text="Tipo de atendimento: "
-                    android:textColor="@color/azul_escuro3"
-                    android:textSize="15sp" />
-
-                <TextView
-                    android:id="@+id/txtLc"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="TextView"
                     android:textColor="@color/azul_escuro3"
                     android:textSize="15sp" />
 
@@ -257,15 +221,6 @@
                     android:textColor="@color/azul_escuro3"
                     android:textSize="18sp"
                     android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/txtDescricao"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="TextView"
-                    android:textColor="@color/azul_escuro3"
-                    android:textSize="18sp" />
 
             </LinearLayout>
 

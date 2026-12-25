@@ -15,11 +15,19 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class AdicionarContato extends AppCompatActivity {
 
     private TextInputEditText edtNomeEmergencia;
     private TextInputEditText edtTelefoneEmergencia;
+    private FirebaseUser user;
+    private Button btnSalvar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,10 +40,12 @@ public class AdicionarContato extends AppCompatActivity {
             return insets;
         });
 
+        user = FirebaseAuth.getInstance().getCurrentUser();
+
         ImageButton btnVoltar = findViewById(R.id.btnVoltarEmergencia);
         edtNomeEmergencia = findViewById(R.id.edtNomeEmergencia);
         edtTelefoneEmergencia = findViewById(R.id.edtTelefoneEmergencia);
-        Button btnSalvar = findViewById(R.id.btnSalvarEmergencia);
+        btnSalvar = findViewById(R.id.btnSalvarEmergencia);
         Button btnPular = findViewById(R.id.btnPularEmergencia);
 
         btnSalvar.setOnClickListener(v -> salvarContatoEmergencia());
@@ -55,14 +65,34 @@ public class AdicionarContato extends AppCompatActivity {
             return;
         }
 
-        SharedPreferences prefs = getSharedPreferences("AnjosPrefs", MODE_PRIVATE);
-        prefs.edit()
-                .putString("nome_contato", nome)
-                .putString("telefone_contato", telefone)
-                .apply();
+        if (user == null) {
+            Toast.makeText(this, "Usuário não autenticado. Faça login novamente.", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-        Toast.makeText(this, "Contato de emergência salvo!", Toast.LENGTH_SHORT).show();
-        irParaPerfil();
+        btnSalvar.setEnabled(false);
+
+        Map<String, Object> contato = new HashMap<>();
+        contato.put("contato_emergencia_nome", nome);
+        contato.put("contato_emergencia_telefone", telefone);
+        FirebaseFirestore.getInstance()
+                .collection("usuarios")
+                .document(user.getUid())
+                .update(contato)
+                .addOnSuccessListener(unused -> {
+                    SharedPreferences prefs = getSharedPreferences("AnjosPrefs", MODE_PRIVATE);
+                    prefs.edit()
+                            .putString("nome_contato", nome)
+                            .putString("telefone_contato", telefone)
+                            .apply();
+
+                    Toast.makeText(this, "Contato de emergência salvo!", Toast.LENGTH_SHORT).show();
+                    irParaPerfil();
+                })
+                .addOnFailureListener(e -> {
+                btnSalvar.setEnabled(true);
+                Toast.makeText(this, "Erro ao salvar contato: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                });
     }
 
     private void irParaPerfil() {
